@@ -1,0 +1,10 @@
+# Visual Studio files
+.vs/
+*.user
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Ob]j/
+
+.env
