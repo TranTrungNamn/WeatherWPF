@@ -26,3 +26,5 @@ C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\We
 C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Server\obj\Debug\net10.0\Weather.Server.pdb
 C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Server\obj\Debug\net10.0\Weather.Server.genruntimeconfig.cache
 C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Server\obj\Debug\net10.0\ref\Weather.Server.dll
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Server\bin\Debug\net10.0\.env
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Server\obj\Debug\net10.0\Weather.Server.sourcelink.json

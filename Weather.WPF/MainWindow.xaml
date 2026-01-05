@@ -1,25 +1,30 @@
 ﻿<Window x:Class="Weather.WPF.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Weather Command Center" Height="680" Width="1050"
+        Title="Weather Command Center" Height="700" Width="1100"
         WindowStartupLocation="CenterScreen"
         Background="Transparent"
-        FontFamily="Segoe UI">
+        FontFamily="Segoe UI"
+        ResizeMode="CanResizeWithGrip">
 
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="45" GlassFrameThickness="1" CornerRadius="0" ResizeBorderThickness="4"/>
+        <WindowChrome CaptionHeight="40" GlassFrameThickness="1" CornerRadius="0" ResizeBorderThickness="4"/>
     </WindowChrome.WindowChrome>
 
     <Window.Resources>
         <FontFamily x:Key="FluentIcons">Segoe Fluent Icons</FontFamily>
 
+        <SolidColorBrush x:Key="BgDark" Color="#121212"/>
+        <SolidColorBrush x:Key="BgCard" Color="#1E1E24"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#00CCFF"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#AAAAAA"/>
+
         <Style x:Key="WindowBtnStyle" TargetType="Button">
             <Setter Property="Width" Value="46"/>
-            <Setter Property="Height" Value="45"/>
+            <Setter Property="Height" Value="40"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Foreground" Value="#DDFFFFFF"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
             <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -29,13 +34,15 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#15FFFFFF"/>
+                                <Setter TargetName="border" Property="Background" Value="#33FFFFFF"/>
+                                <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
+
         <Style x:Key="CloseBtnStyle" TargetType="Button" BasedOn="{StaticResource WindowBtnStyle}">
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
@@ -46,29 +53,31 @@
         </Style>
 
         <Style TargetType="TabItem">
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="Medium"/>
-            <Setter Property="Foreground" Value="#AAAAAA"/>
-            <Setter Property="Margin" Value="0,0,0,0"/>
-            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
                         <Grid>
-                            <Border Name="Border" Background="Transparent" CornerRadius="6,6,0,0" Padding="20,10,20,8">
-                                <ContentPresenter ContentSource="Header" HorizontalAlignment="Center"/>
+                            <Border Name="Border" Background="{TemplateBinding Background}" CornerRadius="4" Margin="0,0,5,0">
+                                <ContentPresenter x:Name="ContentSite"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Center"
+                                                  ContentSource="Header"
+                                                  Margin="10,8"/>
                             </Border>
-                            <Border Name="Underline" Height="3" Background="#00CCFF" VerticalAlignment="Bottom" Visibility="Collapsed"/>
+                            <Rectangle Name="Indicator" Height="3" VerticalAlignment="Bottom" Fill="{StaticResource AccentColor}" Visibility="Collapsed" RadiusX="1.5" RadiusY="1.5" Margin="5,0"/>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Border" Property="Background" Value="#20FFFFFF"/>
-                                <Setter Property="Foreground" Value="White"/>
-                                <Setter TargetName="Underline" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentColor}"/>
+                                <Setter TargetName="Indicator" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Border" Property="Background" Value="#10FFFFFF"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Border" Property="Background" Value="#10FFFFFF"/>
-                                <Setter Property="Foreground" Value="#DDDDDD"/>
+                                <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -81,39 +90,31 @@
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="FontSize" Value="16"/>
-            <Setter Property="Padding" Value="5,0"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="CaretBrush" Value="#00CCFF"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AccentColor}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
                         <Grid>
-                            <Border Name="FocusBorder" BorderBrush="#00CCFF" BorderThickness="0,0,0,2" Visibility="Collapsed"/>
-                            <ScrollViewer x:Name="PART_ContentHost" Margin="2"/>
+                            <Border Name="Underline" BorderBrush="#444" BorderThickness="0,0,0,1"/>
+                            <TextBlock Text="{TemplateBinding Tag}" Foreground="#555" Margin="5,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <ScrollViewer x:Name="PART_ContentHost"/>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="FocusBorder" Property="Visibility" Value="Visible"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style TargetType="ListViewItem">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Margin" Value="0,0,0,5"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ListViewItem">
-                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="10,8">
-                            <ContentPresenter />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#15FFFFFF"/>
+                                <Setter TargetName="Underline" Property="BorderBrush" Value="{StaticResource AccentColor}"/>
+                                <Setter TargetName="Underline" Property="BorderThickness" Value="0,0,0,2"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -122,117 +123,23 @@
         </Style>
     </Window.Resources>
 
-    <Border Background="#121212" BorderBrush="#222222" BorderThickness="1">
+    <Border Background="{StaticResource BgDark}" BorderBrush="#333" BorderThickness="1">
         <Grid>
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
-                    <GradientStop Color="#1E1E24" Offset="0"/>
-                    <GradientStop Color="#121212" Offset="1"/>
-                </LinearGradientBrush>
-            </Grid.Background>
-
             <Grid.RowDefinitions>
-                <RowDefinition Height="45"/>
+                <RowDefinition Height="40"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <TabControl Grid.Row="0" Grid.RowSpan="2" Background="Transparent" BorderThickness="0" SelectedIndex="0" Padding="0,5,0,0" SelectionChanged="TabControl_SelectionChanged">
-
-                <TabItem Header="Monitor" Margin="200,0,0,0">
-                    <Grid Margin="25,10,25,25">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1.8*"/>
-                            <ColumnDefinition Width="1*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Border Grid.Column="0" Margin="0,0,25,0" CornerRadius="16" Padding="35">
-                            <Border.Background>
-                                <SolidColorBrush Color="#202022" Opacity="0.7"/>
-                            </Border.Background>
-                            <StackPanel>
-                                <Border Background="#25FFFFFF" CornerRadius="10" Height="44" Margin="0,0,0,35" Padding="5">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Text="&#xE721;" FontFamily="{StaticResource FluentIcons}" Foreground="#AAAAAA" VerticalAlignment="Center" Margin="12,0,5,0" FontSize="16"/>
-                                        <TextBox Grid.Column="1" Name="txtCity" Style="{StaticResource ModernTextBox}" Text="Hanoi" KeyDown="TxtCity_KeyDown" CaretBrush="White"/>
-                                        <Button Grid.Column="2" Width="44" Click="Button_Click" Background="Transparent" BorderThickness="0" Content="&#xE751;" FontFamily="{StaticResource FluentIcons}" FontSize="18" Foreground="#00CCFF"/>
-                                    </Grid>
-                                </Border>
-
-                                <TextBlock Name="lblCity" Text="Ready." FontSize="36" Foreground="White" FontWeight="SemiBold"/>
-                                <TextBlock Name="lblDate" Text="Waiting for command..." FontSize="14" Foreground="#999999" Margin="0,5,0,25"/>
-
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
-                                    <TextBlock Name="lblTemp" Text="--°" FontSize="100" Foreground="#00CCFF" FontWeight="Thin" Margin="-5,0,0,0"/>
-                                    <StackPanel VerticalAlignment="Center" Margin="30,10,0,0">
-                                        <TextBlock Name="lblDesc" Text="---" FontSize="24" Foreground="White" FontWeight="Medium"/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
-                                            <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
-                                                <TextBlock Text="&#xE781;" FontFamily="{StaticResource FluentIcons}" Foreground="#AAAAAA" Margin="0,1,5,0"/>
-                                                <TextBlock Name="lblHumidity" Text="--%" Foreground="#DDDDDD"/>
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="&#xE824;" FontFamily="{StaticResource FluentIcons}" Foreground="#AAAAAA" Margin="0,1,5,0"/>
-                                                <TextBlock Name="lblWind" Text="-- m/s" Foreground="#DDDDDD"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </StackPanel>
-
-                                <Border Background="#2500CCFF" CornerRadius="12" Padding="15" Margin="0,35,0,0" HorizontalAlignment="Left">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE7F8;" FontFamily="{StaticResource FluentIcons}" Foreground="#00CCFF" FontSize="18" Margin="0,2,10,0" VerticalAlignment="Top"/>
-                                        <TextBlock Name="lblAdvice" Text="AI Advice will appear here." Foreground="#EEFFFFFF" FontSize="13" TextWrapping="Wrap" MaxWidth="350"/>
-                                    </StackPanel>
-                                </Border>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Grid.Column="1" CornerRadius="16" Padding="25">
-                            <Border.Background>
-                                <SolidColorBrush Color="#1A1A1A" Opacity="0.8"/>
-                            </Border.Background>
-                            <DockPanel>
-                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,20">
-                                    <TextBlock Text="&#xE8F5;" FontFamily="{StaticResource FluentIcons}" Foreground="#00CCFF" Margin="0,1,8,0"/>
-                                    <TextBlock Text="Forecast" Foreground="#FFFFFF" FontSize="15" FontWeight="SemiBold"/>
-                                </StackPanel>
-                                <ListView Name="lvForecast" Background="Transparent" BorderThickness="0" Foreground="White">
-                                    <ListView.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid Margin="5">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Text="{Binding Time}" Foreground="#999999" FontSize="13" Width="110"/>
-                                                <TextBlock Grid.Column="1" Text="{Binding Description}" Foreground="#DDDDDD" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Grid.Column="2" Text="{Binding Temperature, StringFormat={}{0:F0}°}" Foreground="#00CCFF" FontWeight="Bold"/>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ListView.ItemTemplate>
-                                </ListView>
-                            </DockPanel>
-                        </Border>
-                    </Grid>
-                </TabItem>
-            </TabControl>
-
-            <Grid Grid.Row="0" IsHitTestVisible="True">
+            <Grid Grid.Row="0" Background="#1E1E24">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Horizontal" Margin="15,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
-                    <TextBlock Text="&#xE753;" FontFamily="{StaticResource FluentIcons}" FontSize="20" Foreground="#00CCFF" Margin="0,2,10,0"/>
-                    <TextBlock Text="Weather Console" FontSize="14" Foreground="#EEFFFFFF" FontWeight="Medium"/>
+                <StackPanel Orientation="Horizontal" Margin="15,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE753;" FontFamily="{StaticResource FluentIcons}" FontSize="18" Foreground="{StaticResource AccentColor}" Margin="0,0,10,0"/>
+                    <TextBlock Text="WEATHER COMMAND CENTER" FontSize="12" Foreground="#EEFFFFFF" FontWeight="Bold" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal">
@@ -240,37 +147,153 @@
                     <Button Content="&#xE922;" Style="{StaticResource WindowBtnStyle}" Click="BtnMax_Click" FontFamily="{StaticResource FluentIcons}" FontSize="10"/>
                     <Button Content="&#xE8BB;" Style="{StaticResource CloseBtnStyle}" Click="BtnClose_Click" FontFamily="{StaticResource FluentIcons}" FontSize="10"/>
                 </StackPanel>
-                <TabItem Header="Network" Margin="89,8,572,3" Grid.Column="1">
-                    <Grid Margin="25,10,25,25">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Border Background="#0A0A0A" CornerRadius="8" BorderBrush="#333333" BorderThickness="1" Padding="15" Opacity="0.9">
-                            <ScrollViewer x:Name="scrollLog">
-                                <TextBlock x:Name="txtLog" Foreground="#00FF7F" FontFamily="Consolas" FontSize="13"/>
-                            </ScrollViewer>
-                        </Border>
-                        <Grid Grid.Row="1" Margin="0,15,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <Border Background="#25FFFFFF" CornerRadius="8" Padding="5">
-                                <TextBox x:Name="txtChat" Style="{StaticResource ModernTextBox}" Height="30" KeyDown="TxtChat_KeyDown"/>
-                            </Border>
-                            <Button Grid.Column="1" Width="80" Height="40" Margin="10,0,0,0" Click="BtnChat_Click" Content="SEND" Background="#007ACC" Foreground="White" FontWeight="Bold" BorderThickness="0">
-                                <Button.Resources>
-                                    <Style TargetType="{x:Type Border}">
-                                        <Setter Property="CornerRadius" Value="8"/>
-                                    </Style>
-                                </Button.Resources>
-                            </Button>
-                        </Grid>
-                    </Grid>
-                </TabItem>
             </Grid>
 
+            <Grid Grid.Row="1">
+                <TabControl Background="Transparent" BorderThickness="0" SelectedIndex="0" Padding="0" SelectionChanged="TabControl_SelectionChanged">
+
+                    <TabItem Header="Monitor">
+                        <Grid Margin="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.5*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Background="{StaticResource BgCard}" CornerRadius="15" Padding="30">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Border Background="#10FFFFFF" CornerRadius="8" Padding="10,5">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="&#xE721;" FontFamily="{StaticResource FluentIcons}" Foreground="#888" VerticalAlignment="Center" FontSize="16" Margin="5,0,10,0"/>
+                                            <TextBox Grid.Column="1" Name="txtCity" Style="{StaticResource ModernTextBox}" Text="Hanoi" KeyDown="TxtCity_KeyDown" VerticalAlignment="Center"/>
+                                            <Button Grid.Column="2" Click="Button_Click" Background="Transparent" BorderThickness="0" Content="&#xE751;" FontFamily="{StaticResource FluentIcons}" FontSize="18" Foreground="{StaticResource AccentColor}" Cursor="Hand"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <StackPanel Grid.Row="1" Margin="0,25,0,10">
+                                        <TextBlock Name="lblCity" Text="Ready." FontSize="42" Foreground="White" FontWeight="Bold"/>
+                                        <TextBlock Name="lblDate" Text="Waiting for command..." FontSize="14" Foreground="{StaticResource TextSecondary}"/>
+                                    </StackPanel>
+
+                                    <Grid Grid.Row="2" VerticalAlignment="Center">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly">
+                                            <TextBlock Name="lblTemp" Text="--°" FontSize="120" Foreground="{StaticResource AccentColor}" FontWeight="Light" Margin="-10,0,0,0"/>
+                                        </Viewbox>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
+                                            <TextBlock Name="lblDesc" Text="---" FontSize="20" Foreground="White" FontWeight="Medium" Margin="0,0,0,15"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                <TextBlock Text="&#xE781;" FontFamily="{StaticResource FluentIcons}" Foreground="#888" Width="25" FontSize="16"/>
+                                                <TextBlock Name="lblHumidity" Text="--%" Foreground="#DDD" FontSize="16"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#xE824;" FontFamily="{StaticResource FluentIcons}" Foreground="#888" Width="25" FontSize="16"/>
+                                                <TextBlock Name="lblWind" Text="-- m/s" Foreground="#DDD" FontSize="16"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Border Grid.Row="3" Background="#1500CCFF" BorderBrush="#3000CCFF" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,20,0,0">
+                                        <DockPanel>
+                                            <TextBlock Text="&#xE7F8;" DockPanel.Dock="Left" FontFamily="{StaticResource FluentIcons}" Foreground="{StaticResource AccentColor}" FontSize="24" Margin="0,0,15,0" VerticalAlignment="Top"/>
+                                            <TextBlock Name="lblAdvice" Text="AI Advice will appear here." Foreground="#EEFFFFFF" FontSize="14" TextWrapping="Wrap" LineHeight="20"/>
+                                        </DockPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Border Grid.Column="2" Background="#1A1A1A" CornerRadius="15" Padding="20">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                        <TextBlock Text="&#xE8F5;" FontFamily="{StaticResource FluentIcons}" Foreground="{StaticResource AccentColor}" Margin="0,2,10,0" FontSize="16"/>
+                                        <TextBlock Text="7-Day Forecast" Foreground="White" FontSize="16" FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <ListView Name="lvForecast" Grid.Row="1" Background="Transparent" BorderThickness="0" Foreground="White" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="100"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Time}" Foreground="#999" FontSize="13"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Description}" Foreground="#DDD" TextTrimming="CharacterEllipsis" Margin="5,0"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Temperature, StringFormat={}{0:F0}°}" Foreground="{StaticResource AccentColor}" FontWeight="Bold"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="Network">
+                        <Grid Margin="20">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Background="Black" CornerRadius="8" BorderBrush="#333" BorderThickness="1" Padding="15">
+                                <ScrollViewer x:Name="scrollLog">
+                                    <TextBlock x:Name="txtLog" Foreground="#00FF7F" FontFamily="Consolas" FontSize="14" TextWrapping="Wrap"/>
+                                </ScrollViewer>
+                            </Border>
+
+                            <Grid Grid.Row="1" Margin="0,15,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Background="#15FFFFFF" CornerRadius="8" Padding="10">
+                                    <TextBox x:Name="txtChat" Style="{StaticResource ModernTextBox}" KeyDown="TxtChat_KeyDown" Tag="Type a UDP command..."/>
+                                </Border>
+
+                                <Button Grid.Column="1" Width="100" Margin="15,0,0,0" Click="BtnChat_Click" Content="SEND" Background="{StaticResource AccentColor}" Foreground="White" FontWeight="Bold" BorderThickness="0">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Name="bdr" Background="{TemplateBinding Background}" CornerRadius="8">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="bdr" Property="Background" Value="#0099CC"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </Grid>
         </Grid>
     </Border>
 </Window>

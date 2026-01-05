@@ -107,7 +107,7 @@ namespace Weather.WPF
             scrollLog.ScrollToBottom();
         }
 
-        private string Capitalize(string? s) => string.IsNullOrEmpty(s) ? "" : char.ToUpper(s[0]) + s[1..];
+        private static string Capitalize(string? s) => string.IsNullOrEmpty(s) ? "" : char.ToUpper(s[0]) + s[1..];
         private void TxtCity_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) Button_Click(sender, e); }
         private void TxtChat_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) BtnChat_Click(sender, e); }
 

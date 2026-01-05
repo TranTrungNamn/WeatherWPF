@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Weather.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cade95ab672cda82408b8771266203ffbe2c414c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Weather.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Weather.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

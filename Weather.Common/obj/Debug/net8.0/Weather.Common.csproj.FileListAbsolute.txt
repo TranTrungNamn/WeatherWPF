@@ -1,0 +1,12 @@
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\bin\Debug\net8.0\Weather.Common.deps.json
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\bin\Debug\net8.0\Weather.Common.dll
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\bin\Debug\net8.0\Weather.Common.pdb
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\Weather.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\Weather.Common.AssemblyInfoInputs.cache
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\Weather.Common.AssemblyInfo.cs
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\Weather.Common.csproj.CoreCompileInputs.cache
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\Weather.Common.sourcelink.json
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\Weather.Common.dll
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\refint\Weather.Common.dll
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\Weather.Common.pdb
+C:\Users\ACER\UTH\Lập trình mạng - Network Programming\VS2022\WeatherWPF\Weather.Common\obj\Debug\net8.0\ref\Weather.Common.dll
