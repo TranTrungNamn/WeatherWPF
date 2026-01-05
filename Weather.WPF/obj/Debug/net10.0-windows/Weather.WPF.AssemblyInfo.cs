@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Weather.WPF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+069766e60c902df3246f23b1982313f6f98d505b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Weather.WPF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Weather.WPF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

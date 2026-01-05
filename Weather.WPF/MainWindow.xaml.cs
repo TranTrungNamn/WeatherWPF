@@ -21,15 +21,26 @@ namespace Weather.WPF
             Log($"Target Server: {ServerIp} | Ports: TCP {TcpPort}, UDP {UdpPort}");
         }
 
+        // --- WINDOW CONTROL LOGIC (MỚI) ---
+        private void BtnMin_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+        private void BtnMax_Click(object sender, RoutedEventArgs e)
+        {
+            WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+        }
+
+        private void BtnClose_Click(object sender, RoutedEventArgs e) => Close();
+
+        // --- WEATHER LOGIC (GIỮ NGUYÊN) ---
         private async void Button_Click(object sender, RoutedEventArgs e)
         {
             string city = txtCity.Text.Trim();
             if (string.IsNullOrEmpty(city)) return;
 
-            lblCity.Text = "SCANNING...";
-            lblAdvice.Text = "Establishing TCP Connection...";
+            lblCity.Text = "Scanning...";
+            lblAdvice.Text = "Connecting...";
             lvForecast.ItemsSource = null;
-            Log($"[TCP] Connecting to {ServerIp}:{TcpPort}...");
+            Log($"[TCP] Connecting to {ServerIp}...");
 
             try
             {
@@ -39,32 +50,29 @@ namespace Weather.WPF
 
                 byte[] data = Encoding.UTF8.GetBytes($"forecast {city}");
                 await stream.WriteAsync(data);
-                Log($"[TCP] Sent request: 'forecast {city}'");
+                Log($"[TCP] Sent request: {city}");
 
                 byte[] buffer = new byte[65536];
                 int bytesRead = await stream.ReadAsync(buffer);
                 string jsonResponse = Encoding.UTF8.GetString(buffer, 0, bytesRead);
-                Log($"[TCP] Received {bytesRead} bytes.");
 
                 var weather = JsonSerializer.Deserialize<WeatherData>(jsonResponse);
 
                 if (weather != null && weather.IsSuccess)
                 {
                     UpdateUI(weather);
-                    Log($"[SUCCESS] Data updated for {weather.City}.");
+                    Log($"[SUCCESS] Data received for {weather.City}.");
                 }
                 else
                 {
-                    string error = weather?.Message ?? "Unknown Error";
-                    lblCity.Text = "ERROR";
-                    lblAdvice.Text = error;
-                    Log($"[ERROR] Server responded: {error}");
+                    lblCity.Text = "Error";
+                    lblAdvice.Text = weather?.Message ?? "Unknown";
+                    Log($"[ERROR] {weather?.Message}");
                 }
             }
             catch (Exception ex)
             {
-                lblCity.Text = "FAILED";
-                lblAdvice.Text = "Check connection.";
+                lblCity.Text = "Failed";
                 Log($"[EXCEPTION] {ex.Message}");
             }
         }
@@ -77,7 +85,7 @@ namespace Weather.WPF
             {
                 byte[] data = Encoding.UTF8.GetBytes(msg);
                 await _udpClient.SendAsync(data, data.Length, ServerIp, UdpPort);
-                Log($"[UDP] Sent to port {UdpPort}: \"{msg}\"");
+                Log($"[UDP] Sent: \"{msg}\"");
                 txtChat.Clear();
             }
             catch (Exception ex) { Log($"[UDP ERROR] {ex.Message}"); }
@@ -86,12 +94,9 @@ namespace Weather.WPF
         private void UpdateUI(WeatherData w)
         {
             lblCity.Text = w.City?.ToUpper();
-            lblDate.Text = DateTime.Now.ToString("HH:mm - dddd, dd MMM yyyy");
-            lblTemp.Text = $"{w.Temperature:F0}°C";
+            lblDate.Text = DateTime.Now.ToString("dddd, dd MMM yyyy");
+            lblTemp.Text = $"{w.Temperature:F0}°";
             lblDesc.Text = Capitalize(w.Description);
-            lblFeelsLike.Text = $"Feels like {w.FeelsLike:F1}°C";
-            lblHumidity.Text = $"{w.Humidity}%";
-            lblWind.Text = $"{w.WindSpeed} m/s";
             lblAdvice.Text = w.ClothingAdvice ?? "No advice.";
             if (w.Forecasts != null) lvForecast.ItemsSource = w.Forecasts;
         }
@@ -105,5 +110,10 @@ namespace Weather.WPF
         private string Capitalize(string? s) => string.IsNullOrEmpty(s) ? "" : char.ToUpper(s[0]) + s[1..];
         private void TxtCity_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) Button_Click(sender, e); }
         private void TxtChat_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) BtnChat_Click(sender, e); }
+
+        private void TabControl_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }
